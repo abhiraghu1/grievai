@@ -1,0 +1,87 @@
+// Version: 1.0.0
+type ComplaintId__29765768 = ComplaintId__946927494;
+type ComplaintId__946927494 = Nat;
+type ComplaintInternal__552298961 =
+  {
+    var assignedAt : ?Timestamp__239478848;
+    var assignedTo : ?UserId__911388371;
+    citizenDistrict : ?Text;
+    citizenMobile : ?Text;
+    citizenName : Text;
+    citizenState : ?Text;
+    complaintId : Text;
+    createdAt : Timestamp__239478848;
+    department : ?Text;
+    departmentCode : ?Text;
+    description : Text;
+    var escalationNote : ?Text;
+    id : ComplaintId__29765768;
+    var isEscalated : Bool;
+    language : Text;
+    latitude : ?Float;
+    locationText : ?Text;
+    longitude : ?Float;
+    var priority : Priority__258120241;
+    var priorityScore : Float;
+    var resolutionNote : ?Text;
+    var resolvedAt : ?Timestamp__239478848;
+    var status : ComplaintStatus__164485915;
+    var statusHistory : [StatusEntry__629302758];
+    title : Text;
+    var updatedAt : Timestamp__239478848;
+    userId : ?UserId__911388371
+  };
+type ComplaintStatus__164485915 = ComplaintStatus__348956114;
+type ComplaintStatus__348956114 =
+  {#escalated; #in_progress; #pending; #rejected; #resolved; #under_review};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Priority__258120241 = Priority__270162316;
+type Priority__270162316 = {#critical; #high; #low; #medium};
+type Role__300349085 = {#admin; #citizen; #officer};
+type Role__581303251 = Role__300349085;
+type StatusEntry__629302758 =
+  {
+    note : ?Text;
+    status : ComplaintStatus__164485915;
+    timestamp : Timestamp__239478848;
+    updatedBy : ?UserId__911388371
+  };
+type Timestamp__239478848 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserId__911388371 = UserId__158757552;
+type UserInternal__182047417 =
+  {
+    createdAt : Timestamp__239478848;
+    var department : ?Text;
+    var email : Text;
+    var employeeId : ?Text;
+    id : UserId__911388371;
+    var isActive : Bool;
+    var lastLoginAt : ?Timestamp__239478848;
+    var mobile : ?Text;
+    var name : Text;
+    var role : Role__581303251
+  };
+actor {
+  stable complaints :
+    {
+      var root :
+        Node__46230540<ComplaintId__29765768, ComplaintInternal__552298961>;
+      var size : Nat__490723111
+    };
+  stable state : {var nextComplaintId : Nat};
+  stable users :
+    {
+      var root : Node__46230540<UserId__911388371, UserInternal__182047417>;
+      var size : Nat__490723111
+    }
+};

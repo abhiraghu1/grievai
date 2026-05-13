@@ -1,0 +1,22 @@
+{
+  "overview": "GrievAI is a civic grievance management platform where citizens can file complaints, track their status, and officers/admins can manage and resolve them. Features AI-assisted priority detection and department routing.",
+  "features": [
+    "File grievances with title, description, and location",
+    "Track complaint status by unique ID",
+    "Citizen dashboard to view personal complaints",
+    "Officer/admin dashboard to manage and update complaints",
+    "Public live feed of recent complaints",
+    "Role-based access: citizen, officer, admin",
+    "Status tracking: pending, under review, in progress, resolved, rejected, escalated"
+  ],
+  "category": "civic-tech",
+  "tags": [
+    "grievance",
+    "civic",
+    "complaints",
+    "management",
+    "government",
+    "tracking"
+  ],
+  "last_updated": "2026-05-13T11:12:34.256Z"
+}

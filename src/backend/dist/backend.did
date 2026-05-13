@@ -1,0 +1,150 @@
+type UserProfile = 
+ record {
+   createdAt: Timestamp;
+   department: opt text;
+   email: text;
+   employeeId: opt text;
+   id: UserId;
+   isActive: bool;
+   lastLoginAt: opt Timestamp;
+   mobile: opt text;
+   name: text;
+   role: Role;
+ };
+type UserId = principal;
+type Timestamp = int;
+type StatusEntry = 
+ record {
+   note: opt text;
+   status: ComplaintStatus;
+   timestamp: Timestamp;
+   updatedBy: opt UserId;
+ };
+type Stats = 
+ record {
+   escalated: nat;
+   in_progress: nat;
+   pending: nat;
+   rejected: nat;
+   resolved: nat;
+   todayFiled: nat;
+   total: nat;
+   under_review: nat;
+ };
+type Role = 
+ variant {
+   admin;
+   citizen;
+   officer;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Priority = 
+ variant {
+   critical;
+   high;
+   low;
+   medium;
+ };
+type PaginatedComplaints = 
+ record {
+   items: vec ComplaintView;
+   limit: nat;
+   page: nat;
+   total: nat;
+ };
+type ComplaintView = 
+ record {
+   assignedAt: opt Timestamp;
+   assignedTo: opt UserId;
+   citizenDistrict: opt text;
+   citizenMobile: opt text;
+   citizenName: text;
+   citizenState: opt text;
+   complaintId: text;
+   createdAt: Timestamp;
+   department: opt text;
+   departmentCode: opt text;
+   description: text;
+   escalationNote: opt text;
+   id: ComplaintId;
+   isEscalated: bool;
+   language: text;
+   latitude: opt float64;
+   locationText: opt text;
+   longitude: opt float64;
+   priority: Priority;
+   priorityScore: float64;
+   resolutionNote: opt text;
+   resolvedAt: opt Timestamp;
+   status: ComplaintStatus;
+   statusHistory: vec StatusEntry;
+   title: text;
+   updatedAt: Timestamp;
+   userId: opt UserId;
+ };
+type ComplaintSummary = 
+ record {
+   complaintId: text;
+   createdAt: Timestamp;
+   department: opt text;
+   id: ComplaintId;
+   priority: Priority;
+   status: ComplaintStatus;
+   title: text;
+ };
+type ComplaintStatus = 
+ variant {
+   escalated;
+   in_progress;
+   pending;
+   rejected;
+   resolved;
+   under_review;
+ };
+type ComplaintInput = 
+ record {
+   citizenDistrict: opt text;
+   citizenMobile: opt text;
+   citizenName: text;
+   citizenState: opt text;
+   department: opt text;
+   departmentCode: opt text;
+   description: text;
+   language: text;
+   latitude: opt float64;
+   locationText: opt text;
+   longitude: opt float64;
+   title: text;
+ };
+type ComplaintId = nat;
+type ComplaintFilters = 
+ record {
+   assignedTo: opt UserId;
+   department: opt text;
+   fromDate: opt Timestamp;
+   priority: opt Priority;
+   status: opt ComplaintStatus;
+   toDate: opt Timestamp;
+ };
+service : {
+  assignComplaint: (id: nat, officerPrincipal: principal) -> (Result);
+  createOfficer: (name: text, email: text, department: text, employeeId:
+   text) -> (Result);
+  fileComplaint: (input: ComplaintInput) -> (Result);
+  getComplaintDetail: (id: nat) -> (opt ComplaintView) query;
+  getMyComplaints: (page: nat, limit: nat) -> (PaginatedComplaints) query;
+  getMyProfile: () -> (opt UserProfile) query;
+  getPublicFeed: (limit: nat) -> (vec ComplaintSummary) query;
+  getStats: () -> (Stats) query;
+  listComplaints: (filters: ComplaintFilters, page: nat, limit: nat) ->
+   (PaginatedComplaints) query;
+  listUsers: () -> (vec UserProfile) query;
+  registerUser: (name: text, email: text, mobile: opt text) -> (Result);
+  trackComplaint: (complaintId: text) -> (opt ComplaintView) query;
+  updateComplaintStatus: (id: nat, status: ComplaintStatus, note:
+   opt text) -> (Result);
+}
